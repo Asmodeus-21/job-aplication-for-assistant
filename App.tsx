@@ -1,5 +1,6 @@
-
 import React from 'react';
+import Chatbot from './Chatbot';
+import { motion } from 'framer-motion';
 
 // --- HELPER & ICON COMPONENTS (Defined outside App to prevent re-renders) ---
 
@@ -16,7 +17,7 @@ const CrossIcon = () => (
 );
 
 const ArrowIcon = () => (
-     <svg className="h-6 w-6 flex-shrink-0 text-slate-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
+    <svg className="h-6 w-6 flex-shrink-0 text-slate-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3" />
     </svg>
 );
@@ -61,19 +62,33 @@ export default function App() {
         <div className="bg-slate-50 text-slate-800 antialiased">
             <main>
                 {/* 1. Hero Section */}
-                <section className="bg-white py-20 sm:py-32">
-                    <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center">
-                        <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900">
-                            Stop Looking for a Job. Start Building a Career.
-                        </h1>
-                        <p className="mt-6 text-lg sm:text-xl leading-8 text-slate-600">
-                            This is a demanding, in-person Operations & Growth role for a high-performer. We are not hiring beginners.
-                        </p>
-                        <div className="mt-10">
-                            <button onClick={handleApplyClick} className="px-8 py-4 text-lg font-semibold text-white bg-blue-600 rounded-lg shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-transform hover:scale-105">
-                                Apply If You’re Serious
-                            </button>
-                        </div>
+                <section className="relative bg-white py-20 sm:py-32 overflow-hidden">
+                    {/* Background Decorative Elements */}
+                    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full pointer-events-none overflow-hidden">
+                        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-blue-50 rounded-full blur-[100px] opacity-60"></div>
+                        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-slate-100 rounded-full blur-[100px] opacity-60"></div>
+                    </div>
+
+                    <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center relative z-10">
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.6 }}
+                        >
+                            <h1 className="text-4xl sm:text-7xl font-extrabold tracking-tight text-slate-900 leading-[1.1]">
+                                Stop Looking for a Job.<br />
+                                <span className="text-blue-600">Start Building a Career.</span>
+                            </h1>
+                            <p className="mt-8 text-lg sm:text-xl leading-8 text-slate-600 max-w-2xl mx-auto">
+                                This is a demanding, in-person Operations & Growth role for a high-performer. We are not hiring beginners.
+                            </p>
+                            <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
+                                <button onClick={handleApplyClick} className="w-full sm:w-auto px-8 py-4 text-lg font-semibold text-white bg-blue-600 rounded-xl shadow-lg shadow-blue-200 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all hover:scale-105 active:scale-95">
+                                    Apply If You’re Serious
+                                </button>
+                                <p className="text-sm text-slate-500 font-medium">Limited spots available for Q1 2026</p>
+                            </div>
+                        </motion.div>
                     </div>
                 </section>
 
@@ -109,7 +124,7 @@ export default function App() {
                     </div>
                 </section>
 
-                 {/* 4. What You’ll Be Doing */}
+                {/* 4. What You’ll Be Doing */}
                 <section className="py-16 sm:py-24">
                     <div className="max-w-4xl mx-auto px-6 lg:px-8">
                         <h2 className="text-3xl sm:text-4xl font-bold text-center">What You'll Be Doing</h2>
@@ -124,22 +139,22 @@ export default function App() {
                     </div>
                 </section>
 
-                 {/* 5. Skills & Experience */}
+                {/* 5. Skills & Experience */}
                 <section className="bg-white py-16 sm:py-24">
-                     <div className="max-w-4xl mx-auto px-6 lg:px-8">
+                    <div className="max-w-4xl mx-auto px-6 lg:px-8">
                         <h2 className="text-3xl sm:text-4xl font-bold text-center">Skills & Experience Required</h2>
                         <ul className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6 text-lg">
-                             <ListItem icon="check">Strong English communication (written & verbal).</ListItem>
-                             <ListItem icon="check">Demonstrable experience with technology and digital tools.</ListItem>
-                             <ListItem icon="check">Deep familiarity with social media platforms.</ListItem>
-                             <ListItem icon="check">AI tool usage or a strong, proven willingness to learn.</ListItem>
-                             <ListItem icon="check">Excellent organizational and execution skills.</ListItem>
-                             <ListItem icon="check">A professional attitude and a high standard of work.</ListItem>
+                            <ListItem icon="check">Strong English communication (written & verbal).</ListItem>
+                            <ListItem icon="check">Demonstrable experience with technology and digital tools.</ListItem>
+                            <ListItem icon="check">Deep familiarity with social media platforms.</ListItem>
+                            <ListItem icon="check">AI tool usage or a strong, proven willingness to learn.</ListItem>
+                            <ListItem icon="check">Excellent organizational and execution skills.</ListItem>
+                            <ListItem icon="check">A professional attitude and a high standard of work.</ListItem>
                         </ul>
                     </div>
                 </section>
 
-                 {/* 6. Work Setup */}
+                {/* 6. Work Setup */}
                 <section className="py-16 sm:py-24">
                     <div className="max-w-4xl mx-auto px-6 lg:px-8">
                         <div className="bg-slate-100 border-2 border-slate-300 rounded-xl p-8 sm:p-12 text-center">
@@ -169,15 +184,15 @@ export default function App() {
 
                 {/* 8. Why Join Us */}
                 <section className="py-16 sm:py-24">
-                     <div className="max-w-4xl mx-auto px-6 lg:px-8">
+                    <div className="max-w-4xl mx-auto px-6 lg:px-8">
                         <h2 className="text-3xl sm:text-4xl font-bold text-center">Why Join Us?</h2>
                         <p className="mt-4 text-lg text-center text-slate-600">We're a small, sharp, high-output team — not a corporate factory.</p>
-                         <ul className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6 text-lg">
+                        <ul className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6 text-lg">
                             <ListItem icon="check">Work with modern tools, AI, and automation daily.</ListItem>
-                             <ListItem icon="check">You'll learn fast and grow your skills even faster.</ListItem>
-                             <ListItem icon="check">Small team means real responsibility and direct impact.</ListItem>
-                             <ListItem icon="check">No corporate bureaucracy or micromanagement.</ListItem>
-                             <ListItem icon="check">Gain real-world skills and valuable experience.</ListItem>
+                            <ListItem icon="check">You'll learn fast and grow your skills even faster.</ListItem>
+                            <ListItem icon="check">Small team means real responsibility and direct impact.</ListItem>
+                            <ListItem icon="check">No corporate bureaucracy or micromanagement.</ListItem>
+                            <ListItem icon="check">Gain real-world skills and valuable experience.</ListItem>
                         </ul>
                     </div>
                 </section>
@@ -208,26 +223,27 @@ export default function App() {
                         <p className="mt-10 text-center text-slate-600">Please note: Only serious applicants who are shortlisted will be contacted.</p>
                     </div>
                 </section>
-                
+
                 {/* 10. Final CTA */}
                 <section className="bg-slate-900 py-20 sm:py-32">
                     <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center">
                         <h2 className="text-3xl sm:text-4xl font-bold text-white">
-                           If you’re sharp, motivated, and ready to grow — apply now.
+                            If you’re sharp, motivated, and ready to grow — apply now.
                         </h2>
                         <p className="mt-4 text-lg text-slate-300">
                             If not, this role isn’t for you.
                         </p>
                         <div className="mt-10">
-                             <button onClick={handleApplyClick} className="px-8 py-4 text-lg font-semibold text-white bg-blue-600 rounded-lg shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-transform hover:scale-105">
+                            <button onClick={handleApplyClick} className="px-8 py-4 text-lg font-semibold text-white bg-blue-600 rounded-lg shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-transform hover:scale-105">
                                 Apply Now – Serious Candidates Only
                             </button>
                         </div>
                     </div>
                 </section>
+                <Chatbot />
             </main>
 
-            <footer className="bg-white">
+            <footer className="bg-white border-t border-slate-100">
                 <div className="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8 text-center text-slate-500">
                     &copy; {new Date().getFullYear()} Digital Growth Co. All rights reserved.
                 </div>
